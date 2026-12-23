@@ -69,7 +69,8 @@ public sealed class PatchSetHandler(PatchSet patchSet)
             {
                 if (Directory.Exists(dir))
                 {
-                    Directory.Delete(dir, true);
+                    // Directory.Delete(dir, true);
+                    continue;
                 }
                 Directory.CreateDirectory(dir);
 
@@ -182,7 +183,8 @@ public sealed class PatchSetHandler(PatchSet patchSet)
         var dir = Path.Combine(downloads_dir, appId.ToString(), depotId.ToString(), manifestId ?? no_manifest);
         if (Directory.Exists(dir))
         {
-            Directory.Delete(dir, true);
+            // Directory.Delete(dir, true);
+            return;
         }
 
         var args = new List<string>
